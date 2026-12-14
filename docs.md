@@ -73,7 +73,8 @@ when a user adds it. When a user deletes that file, the app can put it back from
 copy. The app has no copy of a file that was on an issue before you installed the app,
 and it cannot restore that file. If you set Attachment capture to off, the app does not
 copy the files that users add while it is off. The Deleted files page does not show a
-file that has no copy.
+file that was on an issue before you installed the app. It does not show a file that a
+user added while Attachment capture was off, or a file in a project that you excluded.
 
 Attachment capture has two limits:
 
@@ -85,7 +86,9 @@ Attachment capture has two limits:
   Settings page. The Settings page gives the maximum value that you can set.
 
 If a file is above one of these two limits, the app keeps only the data about that file.
-The report gives the cause for each such file.
+The report gives the cause for each such file. If a user deletes such a file from an issue
+that stays, the Deleted files page shows the file and the cause. You cannot restore that
+file.
 
 The app keeps a copy of a deleted file for 14 days. You can set a value from 1 day to 90
 days.
