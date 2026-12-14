@@ -4,7 +4,8 @@ title: Known limitations
 
 # Known limitations
 
-- **Restored issues get a new issue key.** Jira Cloud's API doesn't allow re-using keys.
+- **Restored issues get a new issue key.** When Jira deletes an issue, its API doesn't
+  allow re-using that key.
   We label every restored issue and record the old→new mapping, and the restored issue
   carries an audit comment naming the original key.
 - **Original created date and comment timestamps can't be re-applied.** Jira doesn't
@@ -57,7 +58,9 @@ title: Known limitations
   restore, with inline image embeds in the description re-pointed at the restored files.
   Files over the cap, over the allowance, or uploaded while capture was switched off
   restore as metadata only — the restore report lists every affected file, and the CSV
-  export gives a per-file reason, so nothing is silently lost.
+  export gives a per-file reason, so nothing is silently lost. A file over the cap or over
+  the allowance that someone deletes from an issue that still exists appears in Deleted
+  files with its reason, but cannot be restored.
 - **A restore that carries attachment files runs from your browser tab — keep it open.**
   The files upload from the admin's browser in batches. If the tab closes mid-restore,
   the recreated issue exists but has no description, comments, or links yet — those land
