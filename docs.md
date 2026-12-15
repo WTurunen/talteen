@@ -82,8 +82,11 @@ Attachment capture has two limits:
 - The app cannot keep a file that is larger than 25 MB. This limit is the same for all
   settings. Jira Cloud limits the quantity of data that an app can keep in a short time,
   and a larger file can go above that limit.
-- The maximum quantity of data for one month is 250 MB. You can change this value in the
-  Settings page. The Settings page gives the maximum value that you can set.
+- When you install the app, the maximum quantity of data for one month is Automatic.
+  If your site has more Jira Software users, Automatic gives a larger value. The app
+  counts the users one time each day. The Settings page shows the value for your site.
+  You can also set a fixed value in the Settings page. The Settings page gives the
+  maximum value that you can set.
 
 If a file is above one of these two limits, the app keeps only the data about that file.
 The report gives the cause for each such file. If a user deletes such a file from an issue
@@ -111,7 +114,7 @@ Talteen is a Forge app. Atlassian supplies all the compute and all the storage. 
 keeps each copy in the storage of your own Jira site. The app has no server of its own,
 and it sends no data to an external service.
 
-The app needs four permissions:
+The app needs five permissions:
 
 | Permission | Why the app needs it |
 |---|---|
@@ -119,6 +122,7 @@ The app needs four permissions:
 | `write:jira-work` | To make the issue, its comments and its links again |
 | `read:jira-user` | To give the name of a user, and not only an identifier |
 | `storage:app` | To keep the copies in the storage of Atlassian |
+| `read:license:jira` | To read the approximate number of Jira Software users, for the Automatic limit of attachment data |
 
 ## 7. Who can do what
 

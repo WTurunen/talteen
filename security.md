@@ -29,7 +29,7 @@ before publishing.
   audit log and Settings stay site-administrator-only.
 - **Audit trail.** Every restore and purge records the administrator who did it,
   what changed, and when.
-- **Least privilege.** Four Jira permissions, each with a stated reason, and no
+- **Least privilege.** Five Jira permissions, each with a stated reason, and no
   access to passwords, tokens or shared secrets.
 - **Deletion.** Captured data is deleted automatically on the retention schedule
   the administrator sets, immediately on manual purge, and entirely when the app
