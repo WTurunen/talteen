@@ -53,14 +53,16 @@ All of the following is stored per-installation in Forge storage:
 | Trash records | On issue deletion | The snapshot, plus deleted-by account id and deleted-at timestamp. |
 | Attachment mirrors | On upload, while attachment capture is enabled. **Capture is ON from installation.** | Filename, size, uploader account id, created date, media id, and the file bytes in chunks. Files over the per-file cap or past the monthly budget: metadata only, no bytes. |
 | Attachment usage counter | As files are mirrored | Per-month aggregate only: bytes stored, files mirrored, files skipped. No file content. |
+| Site user count | Once a day | The approximate number of Jira Software users that Jira reports for the site, and when it was read. One number; no account ids, no names. It sets the automatic monthly write budget. |
 | Audit log | On restore/purge | Timestamp, acting administrator's account id, action, old and new issue keys. |
 | Settings | On save | Retention days, restorer role, excluded projects, notification toggle, attachment capture settings. |
 | Feedback bookkeeping | On first app open | A random install ID generated locally, when the app was first opened, and whether the feedback card was dismissed. No account ids, no issue data. |
 
 **Attachment capture is on from the moment you install the app.** The app copies each
 attachment as a user uploads it, so that a file deleted later can be put back. The volume
-is bounded by a per-file size cap (default 10 MB) and by a monthly write budget (default
-250 MB). A site administrator can switch capture off in Settings, or exclude individual
+is bounded by a per-file size cap (default 10 MB) and by a monthly write budget (by
+default Automatic: it grows with the number of Jira Software users on the site). A site
+administrator can set a fixed budget, switch capture off in Settings, or exclude individual
 projects from it.
 
 ## 4. What the app does not store

@@ -48,14 +48,17 @@ title: Known limitations
   (adjustable 1–25 MB, default 10 MB). 25 MB is a hard maximum: the app cannot keep a
   larger file, such as a long video, at any setting, because the platform limits how much
   data an app can store in a few seconds. Separately, capture has a monthly *write
-  allowance* (adjustable, default 250 MB) that resets on the 1st of each month, UTC. It
+  allowance* that resets on the 1st of each month, UTC. By default it is Automatic: it
+  grows with the number of Jira Software users on your site, and Settings shows the
+  figure for your site. You can set a fixed allowance in Settings instead. It
   limits how much is captured each month, not how much is held at once: a captured copy
   is kept for as long as its issue exists, and is deleted along with the issue's trash
   record when retention expires (60 days by default). A file deleted from an issue that
   still exists is kept for the grace window instead (14 days by default). The allowance
   is charged on stored size, about a third larger than the file itself, so 250 MB of
-  allowance takes in roughly 187 MB of actual files. Captured files are re-uploaded on
-  restore, with inline image embeds in the description re-pointed at the restored files.
+  allowance (the smallest Automatic figure) takes in roughly 187 MB of actual files.
+  Captured files are re-uploaded on restore, with inline image embeds in the description
+  re-pointed at the restored files.
   Files over the cap, over the allowance, or uploaded while capture was switched off
   restore as metadata only — the restore report lists every affected file, and the CSV
   export gives a per-file reason, so nothing is silently lost. A file over the cap or over

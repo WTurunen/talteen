@@ -23,7 +23,7 @@ dpa_effective_date: "2026-09-09"
 dpa_updated: "2026-11-12"
 # The privacy policy's effective date does not move when the page is edited; its
 # "last updated" date does. Keep them separate.
-privacy_updated: "2026-11-12"
+privacy_updated: "2026-12-15"
 
 title: Talteen
 # The site is served at muhana.fi/talteen/. GitHub Pages would derive this from
